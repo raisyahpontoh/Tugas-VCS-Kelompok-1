@@ -1,9 +1,9 @@
 import random
 
 
-def buat_angka_rahasia(batas_atas=100):
-    """Kerangka awal: membangkitkan angka acak."""
-    return random.randint(1, batas_atas)
+def buat_angka_rahasia(batas_bawah=1, batas_atas=100):
+    """Membangkitkan angka rahasia acak dalam rentang tertentu."""
+    return random.randint(batas_bawah, batas_atas)
 
 
 def tampilkan_menu():
@@ -18,9 +18,9 @@ def main():
         pilihan = input("Pilih menu: ").strip()
 
         if pilihan == "1":
-            rahasia = buat_angka_rahasia(100)
+            rahasia = buat_angka_rahasia(1, 100)
             print(f"[DEBUG] Angka rahasia sementara: {rahasia}")
-            print("Kerangka game siap dikembangkan oleh tim!")
+            print("Menunggu integrasi fitur tebakan, petunjuk, dan level.")
         elif pilihan == "0":
             print("Terima kasih sudah bermain.")
             break
