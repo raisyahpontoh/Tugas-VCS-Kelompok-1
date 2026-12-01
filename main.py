@@ -30,3 +30,22 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+def cek_tebakan(tebakan, angka_rahasia):
+    """Memberikan petunjuk apakah tebakan terlalu kecil, terlalu besar, atau benar."""
+    if tebakan < angka_rahasia:
+        return "terlalu_kecil", "Terlalu kecil! Coba angka yang lebih besar."
+    elif tebakan > angka_rahasia:
+        return "terlalu_besar", "Terlalu besar! Coba angka yang lebih kecil."
+    else:
+        return "benar", "Selamat! Tebakanmu benar!"
+
+
+def hitung_skor_dan_status(jumlah_percobaan, maks_percobaan, berhasil_menebak):
+    """Menghitung skor akhir dan menentukan status menang atau kalah."""
+    if berhasil_menebak:
+        sisa_percobaan = maks_percobaan - jumlah_percobaan
+        skor = max(10, (sisa_percobaan + 1) * 10)
+        return "MENANG", skor, f"Status: MENANG! Kamu menebak dalam {jumlah_percobaan} percobaan. Skor akhir: {skor}"
+    else:
+        return "KALAH", 0, f"Status: KALAH! Kesempatan habis ({maks_percobaan} percobaan). Skor akhir: 0"
