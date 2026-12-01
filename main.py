@@ -69,3 +69,33 @@ def minta_tebakan(batas_bawah=1, batas_atas=100):
             continue
 
         return tebakan
+
+def pilih_level():
+    """Meminta pemain memilih tingkat kesulitan dan mengembalikan (batas_bawah, batas_atas, maks_percobaan)."""
+    while True:
+        print("\n=== PILIH LEVEL KESULITAN ===")
+        print("1. Mudah  (Angka 1 - 50,  10 percobaan)")
+        print("2. Sedang (Angka 1 - 100, 7 percobaan)")
+        print("3. Sulit  (Angka 1 - 200, 5 percobaan)")
+        pilihan = input("Pilih level (1/2/3): ").strip()
+
+        if pilihan == "1":
+            return 1, 50, 10
+        elif pilihan == "2":
+            return 1, 100, 7
+        elif pilihan == "3":
+            return 1, 200, 5
+        else:
+            print("Pilihan tidak valid. Silakan masukkan 1, 2, atau 3.")
+
+
+def tanya_main_lagi():
+    """Menanyakan apakah pemain ingin bermain lagi dan mengembalikan True atau False."""
+    while True:
+        jawaban = input("\nApakah ingin main lagi? (y/t): ").strip().lower()
+        if jawaban in ("y", "ya"):
+            return True
+        elif jawaban in ("t", "tidak"):
+            return False
+        else:
+            print("Input tidak valid. Masukkan 'y' untuk ya atau 't' untuk tidak.")
