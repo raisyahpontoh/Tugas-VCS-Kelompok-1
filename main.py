@@ -30,3 +30,24 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+def minta_tebakan(batas_bawah=1, batas_atas=100):
+    """Meminta input tebakan pemain dan memvalidasi agar valid."""
+    while True:
+        tebakan_str = input(f"Masukkan tebakan ({batas_bawah}-{batas_atas}): ").strip()
+
+        if not tebakan_str:
+            print("Input tidak boleh kosong. Silakan masukkan angka.")
+            continue
+
+        try:
+            tebakan = int(tebakan_str)
+        except ValueError:
+            print("Input harus berupa angka bulat (contoh: 42).")
+            continue
+
+        if tebakan < batas_bawah or tebakan > batas_atas:
+            print(f"Angka harus berada di antara {batas_bawah} dan {batas_atas}.")
+            continue
+
+        return tebakan
