@@ -11,7 +11,26 @@ def tampilkan_menu():
     print("1. Mulai Bermain")
     print("0. Keluar")
 
+def beri_petunjuk(tebakan, rahasia):
+    """Mengembalikan petunjuk berdasarkan tebakan pemain."""
+    if tebakan < rahasia :
+        return "Terlalu Kecil!"
+    elif tebakan > rahasia :
+        return "Terlalu Besar!"
+    return "Benar!"
 
+def cek_menang (tebakan, rahasia):
+    """True Kalau tebakan tepat."""
+    return tebakan == rahasia
+
+def cek_kalah(percobaan, maks percobaan):
+    """True kalau jatah percobaan sudah habis."""
+    return percobaan >= maks_percobaan 
+
+def hitung_skor(percobaan, skor_awal=100, pengurang=10):
+    """Semakin sedikit percobaan, semakin tinggi skor."""
+    return max (0, skor_awal - (percobaan - 1) * pengurang)
+    
 def main():
     while True:
         tampilkan_menu()
