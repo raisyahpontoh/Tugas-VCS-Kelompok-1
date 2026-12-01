@@ -12,43 +12,6 @@ def tampilkan_menu():
     print("0. Keluar")
 
 
-def main():
-    while True:
-        tampilkan_menu()
-        pilihan = input("Pilih menu: ").strip()
-
-        if pilihan == "1":
-            rahasia = buat_angka_rahasia(1, 100)
-            print(f"[DEBUG] Angka rahasia sementara: {rahasia}")
-            print("Menunggu integrasi fitur tebakan, petunjuk, dan level.")
-        elif pilihan == "0":
-            print("Terima kasih sudah bermain.")
-            break
-        else:
-            print("Pilihan tidak valid, silakan coba lagi.")
-
-
-if __name__ == "__main__":
-    main()
-
-def cek_tebakan(tebakan, angka_rahasia):
-    """Memberikan petunjuk apakah tebakan terlalu kecil, terlalu besar, atau benar."""
-    if tebakan < angka_rahasia:
-        return "terlalu_kecil", "Terlalu kecil! Coba angka yang lebih besar."
-    elif tebakan > angka_rahasia:
-        return "terlalu_besar", "Terlalu besar! Coba angka yang lebih kecil."
-    else:
-        return "benar", "Selamat! Tebakanmu benar!"
-
-
-def hitung_skor_dan_status(jumlah_percobaan, maks_percobaan, berhasil_menebak):
-    """Menghitung skor akhir dan menentukan status menang atau kalah."""
-    if berhasil_menebak:
-        sisa_percobaan = maks_percobaan - jumlah_percobaan
-        skor = max(10, (sisa_percobaan + 1) * 10)
-        return "MENANG", skor, f"Status: MENANG! Kamu menebak dalam {jumlah_percobaan} percobaan. Skor akhir: {skor}"
-    else:
-        return "KALAH", 0, f"Status: KALAH! Kesempatan habis ({maks_percobaan} percobaan). Skor akhir: 0"
 def minta_tebakan(batas_bawah=1, batas_atas=100):
     """Meminta input tebakan pemain dan memvalidasi agar valid."""
     while True:
@@ -69,6 +32,27 @@ def minta_tebakan(batas_bawah=1, batas_atas=100):
             continue
 
         return tebakan
+
+
+def cek_tebakan(tebakan, angka_rahasia):
+    """Memberikan petunjuk apakah tebakan terlalu kecil, terlalu besar, atau benar."""
+    if tebakan < angka_rahasia:
+        return "terlalu_kecil", "Terlalu kecil! Coba angka yang lebih besar."
+    elif tebakan > angka_rahasia:
+        return "terlalu_besar", "Terlalu besar! Coba angka yang lebih kecil."
+    else:
+        return "benar", "Selamat! Tebakanmu benar!"
+
+
+def hitung_skor_dan_status(jumlah_percobaan, maks_percobaan, berhasil_menebak):
+    """Menghitung skor akhir dan menentukan status menang atau kalah."""
+    if berhasil_menebak:
+        sisa_percobaan = maks_percobaan - jumlah_percobaan
+        skor = max(10, (sisa_percobaan + 1) * 10)
+        return "MENANG", skor, f"Status: MENANG! Kamu menebak dalam {jumlah_percobaan} percobaan. Skor akhir: {skor}"
+    else:
+        return "KALAH", 0, f"Status: KALAH! Kesempatan habis ({maks_percobaan} percobaan). Skor akhir: 0"
+
 
 def pilih_level():
     """Meminta pemain memilih tingkat kesulitan dan mengembalikan (batas_bawah, batas_atas, maks_percobaan)."""
@@ -99,3 +83,51 @@ def tanya_main_lagi():
             return False
         else:
             print("Input tidak valid. Masukkan 'y' untuk ya atau 't' untuk tidak.")
+
+
+def mainkan_satu_ronde(batas_bawah, batas_atas, maks_percobaan):
+    """Menjalankan satu ronde permainan tebak angka."""
+    angka_rahasia = buat_angka_rahasia(batas_bawah, batas_atas)
+    jumlah_percobaan = 0
+    berhasil_menebak = False
+
+    while jumlah_percobaan < maks_percobaan:
+        jumlah_percobaan += 1
+        sisa = maks_percobaan - jumlah_percobaan + 1
+        print(f"\nPercobaan ke-{jumlah_percobaan} (sisa kesempatan termasuk ini: {sisa})")
+        tebakan = minta_tebakan(batas_bawah, batas_atas)
+        status_tebakan, pesan = cek_tebakan(tebakan, angka_rahasia)
+        print(pesan)
+
+        if status_tebakan == "benar":
+            berhasil_menebak = True
+            break
+
+    _, _, pesan_hasil = hitung_skor_dan_status(
+        jumlah_percobaan, maks_percobaan, berhasil_menebak
+    )
+    print(pesan_hasil)
+    if not berhasil_menebak:
+        print(f"Angka rahasianya adalah: {angka_rahasia}")
+
+
+def main():
+    while True:
+        tampilkan_menu()
+        pilihan = input("Pilih menu: ").strip()
+
+        if pilihan == "1":
+            batas_bawah, batas_atas, maks_percobaan = pilih_level()
+            while True:
+                mainkan_satu_ronde(batas_bawah, batas_atas, maks_percobaan)
+                if not tanya_main_lagi():
+                    break
+        elif pilihan == "0":
+            print("Terima kasih sudah bermain.")
+            break
+        else:
+            print("Pilihan tidak valid, silakan coba lagi.")
+
+
+if __name__ == "__main__":
+    main()
